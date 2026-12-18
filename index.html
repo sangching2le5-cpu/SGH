@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Học Tiếng Thái – Ngày 1: Làm quen & 5 Thanh Điệu</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Sarabun (Thai) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            thai: ['Sarabun', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#3b82f6',
+              blueLight: '#eff6ff',
+              blueBorder: '#bfdbfe',
+              orange: '#f97316',
+              orangeLight: '#fff7ed',
+              orangeBorder: '#fed7aa',
+              slate: '#1e293b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .thai-text {
+      font-family: 'Sarabun', sans-serif;
+    }
+    .tone-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .tone-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(59, 130, 246, 0.1), 0 8px 10px -6px rgba(59, 130, 246, 0.1);
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .fade-in {
+      animation: fadeIn 0.3s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Global Controls -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="app.navigate('overview')">
+        <div class="w-10 h-10 rounded-xl bg-blue-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+          TH
+        </div>
+        <div class="hidden sm:block">
+          <h1 class="font-bold text-slate-800 leading-tight text-sm sm:text-base">Tiếng Thái – Ngày 1</h1>
+          <p class="text-xs text-slate-500">Làm quen & 5 Thanh điệu (A0)</p>
+        </div>
+      </div>
+
+      <!-- Audio Controls & Fullscreen -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Speed Selector -->
+        <div class="flex items-center bg-slate-100 rounded-lg p-1 text-xs font-medium" title="Tốc độ đọc">
+          <button onclick="app.setSpeed(0.75)" id="spd-0.75" class="px-2 py-1 rounded-md transition">0.75x</button>
+          <button onclick="app.setSpeed(1)" id="spd-1" class="px-2 py-1 rounded-md bg-white text-blue-600 shadow-sm transition">1.0x</button>
+          <button onclick="app.setSpeed(1.25)" id="spd-1.25" class="px-2 py-1 rounded-md transition">1.25x</button>
+        </div>
+
+        <!-- Stop Audio Button -->
+        <button onclick="app.stopAudio()" class="p-2 text-slate-500 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition" title="Tạm dừng / Dừng âm thanh">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"></path></svg>
+        </button>
+
+        <!-- Focus Mode (Fullscreen) -->
+        <button onclick="app.toggleFullscreen()" class="p-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition hidden sm:flex" title="Chế độ học tập trung">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"></path></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 flex overflow-x-auto no-scrollbar border-t border-slate-100">
+      <button onclick="app.navigate('overview')" data-nav="overview" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-blue-500 text-blue-600 transition">Tổng quan</button>
+      <button onclick="app.navigate('lessons')" data-nav="lessons" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-blue-600 transition">Bài học</button>
+      <button onclick="app.navigate('listening')" data-nav="listening" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-blue-600 transition">Luyện nghe</button>
+      <button onclick="app.navigate('speaking')" data-nav="speaking" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-blue-600 transition">Luyện nói</button>
+      <button onclick="app.navigate('quiz')" data-nav="quiz" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-blue-600 transition">Kiểm tra</button>
+      <button onclick="app.navigate('progress')" data-nav="progress" class="nav-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-blue-600 transition">Tiến độ</button>
+    </nav>
+  </header>
+
+  <!-- Voice Status Banner (Only shown if th-TH is missing or info needed) -->
+  <div id="voice-banner" class="hidden max-w-5xl mx-auto w-full px-4 sm:px-6 mt-4">
+    <div id="voice-banner-inner" class="rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border text-sm">
+      <!-- Populated by JS -->
+    </div>
+  </div>
+
+  <!-- Main Content Container -->
+  <main id="app-content" class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Toast / Message Box (Replaces alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300">
+    <div id="toast-inner" class="px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 bg-slate-800 text-white">
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+      <p>Ứng dụng học Tiếng Thái cơ bản (A0) – Ngày 1. Lưu tiến độ cục bộ trên trình duyệt.</p>
+      <p>Âm thanh sử dụng Web Speech API (<code class="bg-slate-100 px-1.5 py-0.5 rounded">th-TH</code> TTS – giọng tổng hợp, không phải thu âm bản xứ).</p>
+    </div>
+  </footer>
+
+<script>
+/**
+ * DATA DEFINITIONS
+ * Strict linguistic accuracy for Thai Day 1 lesson.
+ */
+const TONES_DATA = [
+  {
+    id: 'mid',
+    nameEn: 'Mid Tone',
+    nameVi: 'Thanh ngang',
+    thaiName: 'เสียงสามัญ',
+    symbol: '→',
+    color: 'blue',
+    desc: 'Giọng giữ ở mức tương đối ổn định, không lên hoặc xuống rõ rệt.',
+    howTo: 'Thả lỏng cổ họng, phát âm đều ở cao độ nói chuyện tự nhiên của bạn.',
+    svgPath: 'M 10 50 L 140 50',
+    exampleThai: 'มา',
+    exampleMeaning: 'đến (từ vựng thực tế)',
+    isPracticeSyllable: false
+  },
+  {
+    id: 'low',
+    nameEn: 'Low Tone',
+    nameVi: 'Thanh thấp',
+    thaiName: 'เสียงเอก',
+    symbol: '↘',
+    color: 'indigo',
+    desc: 'Giọng phát ra ở mức thấp và giữ hoặc hạ nhẹ xuống thấp hơn.',
+    howTo: 'Hạ giọng xuống thấp hơn mức nói bình thường, giữ ổn định và hơi trầm.',
+    svgPath: 'M 10 60 Q 75 72 140 80',
+    exampleThai: 'ม่า',
+    exampleMeaning: 'âm tiết luyện tập (không phải từ thông dụng)',
+    isPracticeSyllable: true
+  },
+  {
+    id: 'falling',
+    nameEn: 'Falling Tone',
+    nameVi: 'Thanh rơi',
+    thaiName: 'เสียงโท',
+    symbol: '↘',
+    color: 'orange',
+    desc: 'Giọng bắt đầu tương đối cao rồi hạ xuống rõ rệt.',
+    howTo: 'Tưởng tượng bạn đang nói "à!" hoặc "thế à!" với giọng dứt khoát từ cao xuống thấp.',
+    svgPath: 'M 10 25 Q 60 20 140 85',
+    exampleThai: 'ม้า',
+    exampleMeaning: 'lưu ý: ม้า là thanh cao; ví dụ thanh rơi: มา → มา่ (luyện nghe với ห้า = số 5)',
+    audioText: 'ห้า',
+    isPracticeSyllable: false,
+    realWordNote: 'ห้า (số 5) là từ thông dụng mang thanh rơi.'
+  },
+  {
+    id: 'high',
+    nameEn: 'High Tone',
+    nameVi: 'Thanh cao',
+    thaiName: 'เสียงตรี',
+    symbol: '↗',
+    color: 'amber',
+    desc: 'Giọng được đẩy lên cao.',
+    howTo: 'Bắt đầu ở mức trung bình cao rồi nâng nhẹ lên cao hơn, giữ giọng rõ.',
+    svgPath: 'M 10 40 Q 80 28 140 15',
+    exampleThai: 'ม้า',
+    exampleMeaning: 'con ngựa (từ vựng thực tế)',
+    audioText: 'ม้า',
+    isPracticeSyllable: false
+  },
+  {
+    id: 'rising',
+    nameEn: 'Rising Tone',
+    nameVi: 'Thanh lên',
+    thaiName: 'เสียงจัตวา',
+    symbol: '↘↗',
+    color: 'emerald',
+    desc: 'Giọng bắt đầu thấp, sau đó đi lên.',
+    howTo: 'Giống dấu hỏi (?) ở một số vùng: hạ thấp trước rồi kéo vút lên cao như câu hỏi.',
+    svgPath: 'M 10 55 Q 50 85 140 18',
+    exampleThai: 'หมา',
+    exampleMeaning: 'con chó (từ vựng thực tế)',
+    audioText: 'หมา',
+    isPracticeSyllable: false
+  }
+];
+
+const EXAMPLE_WORDS = [
+  {
+    thai: 'มา',
+    meaning: 'Đến',
+    toneId: 'mid',
+    toneName: 'Thanh ngang (Mid)',
+    tip: 'Giọng giữ đều, phẳng, không lên xuống.'
+  },
+  {
+    thai: 'ม้า',
+    meaning: 'Con ngựa',
+    toneId: 'high',
+    toneName: 'Thanh cao (High)',
+    tip: 'Giọng được đẩy lên cao hơn bình thường.'
+  },
+  {
+    thai: 'หมา',
+    meaning: 'Con chó',
+    toneId: 'rising',
+    toneName: 'Thanh lên (Rising)',
+    tip: 'Giọng đi từ thấp rồi kéo vút lên cao.'
+  }
+];
+
+const LISTENING_EXERCISES = {
+  toneQuiz: [
+    { audio: 'มา', answer: 'mid', explain: 'มา mang thanh ngang (Mid tone) – giọng giữ ổn định.' },
+    { audio: 'ม้า', answer: 'high', explain: 'ม้า (con ngựa) mang thanh cao (High tone) – giọng đẩy lên cao.' },
+    { audio: 'หมา', answer: 'rising', explain: 'หมา (con chó) mang thanh lên (Rising tone) – giọng thấp rồi đi lên.' },
+    { audio: 'ห้า', answer: 'falling', explain: 'ห้า (số 5) mang thanh rơi (Falling tone) – bắt đầu cao rồi hạ xuống rõ rệt.' }
+  ],
+  wordQuiz: [
+    { audio: 'มา', options: ['มา', 'ม้า', 'หมา'], answer: 'มา', explain: 'มา có nghĩa là "đến" (thanh ngang).' },
+    { audio: 'ม้า', options: ['มา', 'ม้า', 'หมา'], answer: 'ม้า', explain: 'ม้า có nghĩa là "con ngựa" (thanh cao).' },
+    { audio: 'หมา', options: ['มา', 'ม้า', 'หมา'], answer: 'หมา', explain: 'หมา có nghĩa là "con chó" (thanh lên).' }
+  ],
+  pairQuiz: [
+    { a: 'มา', b: 'มา', same: true, explain: 'Cả hai đều là มา (thanh ngang) nên giống nhau về thanh điệu.' },
+    { a: 'ม้า', b: 'หมา', same: false, explain: 'ม้า (thanh cao) và หมา (thanh lên) khác nhau hoàn toàn về thanh điệu và nghĩa.' },
+    { a: 'มา', b: 'ม้า', same: false, explain: 'มา (thanh ngang) khác với ม้า (thanh cao).' }
+  ]
+};
+
+const FINAL_QUIZ_QUESTIONS = [
+  // 5 Tone ID (Audio)
+  { type: 'tone', q: 'Nghe âm thanh sau và chọn thanh điệu đúng:', audio: 'มา', options: ['Thanh ngang', 'Thanh thấp', 'Thanh rơi', 'Thanh lên'], answer: 0, explain: 'มา (đến) phát âm đều, giữ cao độ ổn định – Thanh ngang.' },
+  { type: 'tone', q: 'Nghe âm thanh sau và chọn thanh điệu đúng:', audio: 'ม้า', options: ['Thanh ngang', 'Thanh cao', 'Thanh thấp', 'Thanh lên'], answer: 1, explain: 'ม้า (con ngựa) được đẩy giọng lên cao – Thanh cao.' },
+  { type: 'tone', q: 'Nghe âm thanh sau và chọn thanh điệu đúng:', audio: 'หมา', options: ['Thanh rơi', 'Thanh ngang', 'Thanh lên', 'Thanh thấp'], answer: 2, explain: 'หมา (con chó) bắt đầu thấp rồi đi lên – Thanh lên.' },
+  { type: 'tone', q: 'Nghe âm thanh sau và chọn thanh điệu đúng:', audio: 'ห้า', options: ['Thanh thấp', 'Thanh rơi', 'Thanh ngang', 'Thanh lên'], answer: 1, explain: 'ห้า (số 5) bắt đầu cao rồi hạ xuống rõ rệt – Thanh rơi.' },
+  { type: 'tone', q: 'Thanh điệu nào được phát ra ở mức thấp?', options: ['Thanh thấp', 'Thanh cao', 'Thanh lên', 'Thanh ngang'], answer: 0, explain: 'Thanh thấp (Low tone) được phát âm ở mức giọng thấp.' },
+
+  // 5 Word Listening
+  { type: 'word', q: 'Nghe và chọn chữ Thái đúng:', audio: 'มา', options: ['มา', 'ม้า', 'หมา', 'ห้า'], answer: 0, explain: 'มา (đến) – thanh ngang.' },
+  { type: 'word', q: 'Nghe và chọn chữ Thái đúng:', audio: 'ม้า', options: ['มา', 'ม้า', 'หมา', 'ห้า'], answer: 1, explain: 'ม้า (con ngựa) – thanh cao.' },
+  { type: 'word', q: 'Nghe và chọn chữ Thái đúng:', audio: 'หมา', options: ['มา', 'ม้า', 'หมา', 'ห้า'], answer: 2, explain: 'หมา (con chó) – thanh lên.' },
+  { type: 'word', q: 'Nghe và chọn nghĩa tiếng Việt đúng:', audio: 'ม้า', options: ['Đến', 'Con ngựa', 'Con chó', 'Số 5'], answer: 1, explain: 'Từ bạn vừa nghe là ม้า, nghĩa là "con ngựa".' },
+  { type: 'word', q: 'Nghe và chọn nghĩa tiếng Việt đúng:', audio: 'หมา', options: ['Đến', 'Con ngựa', 'Con chó', 'Số 5'], answer: 2, explain: 'Từ bạn vừa nghe là หมา, nghĩa là "con chó".' },
+
+  // 5 Knowledge Questions
+  { type: 'knowledge', q: 'Tiếng Thái có bao nhiêu thanh điệu?', options: ['3', '4', '5', '6'], answer: 2, explain: 'Tiếng Thái chuẩn có 5 thanh điệu: ngang, thấp, rơi, cao, lên.' },
+  { type: 'knowledge', q: 'Trật tự câu cơ bản trong tiếng Thái thường là gì?', options: ['S + O + V', 'S + V + O', 'V + S + O', 'O + V + S'], answer: 1, explain: 'Tiếng Thái thường theo cấu trúc Chủ ngữ + Động từ + Tân ngữ (SVO).' },
+  { type: 'knowledge', q: 'Đặc điểm nào sau đây ĐÚNG về chữ viết tiếng Thái?', options: ['Dùng chữ Latinh', 'Có khoảng trắng giữa mỗi từ', 'Dùng chữ viết riêng, thường không có khoảng trắng giữa các từ', 'Giống hệt chữ Việt'], answer: 2, explain: 'Tiếng Thái dùng hệ chữ viết riêng và thường không có khoảng trắng giữa các từ trong câu.' },
+  { type: 'knowledge', q: 'Động từ trong tiếng Thái có chia theo thì (quá khứ/tương lai) như tiếng Anh không?', options: ['Có, chia rất phức tạp', 'Không thường biến đổi theo thì', 'Chỉ chia ở ngôi thứ 3', 'Chỉ chia ở số nhiều'], answer: 1, explain: 'Động từ tiếng Thái thường không biến đổi hình thái theo thì.' },
+  { type: 'knowledge', q: 'Điều gì xảy ra khi bạn thay đổi thanh điệu của một từ tiếng Thái?', options: ['Không thay đổi gì', 'Chỉ thay đổi sắc thái tình cảm', 'Nghĩa của từ có thể thay đổi hoàn toàn', 'Câu trở nên dài hơn'], answer: 2, explain: 'Ví dụ: มา (đến), ม้า (con ngựa), หมา (con chó) có nghĩa hoàn toàn khác nhau nhờ thanh điệu.' }
+];
+
+/**
+ * APPLICATION STATE & CORE LOGIC
+ */
+const app = {
+  currentView: 'overview',
+  lessonStep: 'intro', // intro | tones | examples
+  speed: 1.0,
+  thaiVoice: null,
+  voicesChecked: false,
+  mediaRecorder: null,
+  recordedChunks: [],
+  recordedAudioUrl: null,
+  isRecording: false,
+  speakingWordIndex: 0,
+
+  // Quiz state
+  quizIndex: 0,
+  quizAnswers: [],
+  quizSubmitted: false,
+
+  // Persistent State (localStorage)
+  state: {
+    completedSteps: {
+      intro: false,
+      tones: false,
+      examples: false,
+      listening: false,
+      speaking: false,
+      quiz: false
+    },
+    listenCount: 0,
+    correctListening: 0,
+    bestQuizScore: null,
+    lastQuizDate: null
+  },
+
+  init() {
+    this.loadState();
+    this.initSpeechSynthesis();
+    this.render();
+  },
+
+  loadState() {
+    try {
+      const saved = localStorage.getItem('thai_day1_state');
+      if (saved) {
+        this.state = { ...this.state, ...JSON.parse(saved) };
+      }
+    } catch (e) {
+      console.warn('Could not load localStorage state', e);
+    }
+  },
+
+  saveState() {
+    try {
+      localStorage.setItem('thai_day1_state', JSON.stringify(this.state));
+    } catch (e) {
+      console.warn('Could not save localStorage state', e);
+    }
+  },
+
+  // Strict Web Speech API th-TH Voice Detection
+  initSpeechSynthesis() {
+    if (!('speechSynthesis' in window)) {
+      this.voicesChecked = true;
+      this.thaiVoice = null;
+      this.updateVoiceBanner();
+      return;
+    }
+
+    const findThaiVoice = () => {
+      const voices = window.speechSynthesis.getVoices();
+      if (voices.length === 0) return;
+      // Strictly match th-TH or th
+      this.thaiVoice = voices.find(v => v.lang.toLowerCase() === 'th-th') ||
+                       voices.find(v => v.lang.toLowerCase().startsWith('th')) ||
+                       null;
+      this.voicesChecked = true;
+      this.updateVoiceBanner();
+    };
+
+    findThaiVoice();
+    window.speechSynthesis.onvoiceschanged = findThaiVoice;
+  },
+
+  updateVoiceBanner() {
+    const banner = document.getElementById('voice-banner');
+    const inner = document.getElementById('voice-banner-inner');
+    if (!banner || !inner) return;
+
+    if (!('speechSynthesis' in window) || (this.voicesChecked && !this.thaiVoice)) {
+      banner.classList.remove('hidden');
+      inner.className = 'rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border text-sm bg-orange-50 border-orange-200 text-orange-900';
+      inner.innerHTML = `
+        <div>
+          <p class="font-bold">⚠️ Thiết bị / Trình duyệt này chưa có giọng đọc tiếng Thái (<code>th-TH</code>)</p>
+          <p class="text-xs mt-1 text-orange-800">Ứng dụng <strong>từ chối</strong> dùng giọng tiếng Việt hoặc tiếng Anh để đọc thay thế nhằm tránh làm sai thanh điệu. Hãy thử mở bằng <strong>Google Chrome / Safari trên điện thoại</strong> hoặc cài đặt gói ngôn ngữ Thai (th-TH) trong hệ điều hành.</p>
+        </div>
+        <button onclick="app.initSpeechSynthesis()" class="shrink-0 px-3 py-1.5 bg-orange-600 text-white rounded-lg text-xs font-semibold hover:bg-orange-700 transition">Kiểm tra lại</button>
+      `;
+    } else if (this.thaiVoice) {
+      banner.classList.remove('hidden');
+      inner.className = 'rounded-xl p-3 flex items-center justify-between gap-3 border text-xs bg-blue-50 border-blue-200 text-blue-900';
+      inner.innerHTML = `
+        <p>🔊 Đã kết nối giọng đọc tổng hợp tiếng Thái: <strong>${this.thaiVoice.name}</strong> (<code>${this.thaiVoice.lang}</code>). <em>Lưu ý: Đây là giọng TTS, không phải bản thu âm người bản xứ.</em></p>
+        <button onclick="document.getElementById('voice-banner').classList.add('hidden')" class="text-blue-600 hover:underline font-medium shrink-0">Ẩn</button>
+      `;
+    }
+  },
+
+  speak(text, overrideSpeed = null) {
+    if (!('speechSynthesis' in window)) {
+      this.showToast('Trình duyệt không hỗ trợ Web Speech API.', 'error');
+      return;
+    }
+    if (!this.thaiVoice) {
+      this.showToast('Không tìm thấy giọng th-TH! Không phát bằng giọng ngôn ngữ khác.', 'error');
+      this.updateVoiceBanner();
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = this.thaiVoice;
+    utterance.lang = 'th-TH';
+    utterance.rate = overrideSpeed || this.speed;
+
+    utterance.onerror = () => {
+      this.showToast('Không thể phát âm thanh. Hãy thử lại.', 'error');
+    };
+
+    window.speechSynthesis.speak(utterance);
+    this.state.listenCount++;
+    this.saveState();
+  },
+
+  speakPair(a, b) {
+    if (!this.thaiVoice) {
+      this.showToast('Không tìm thấy giọng th-TH! Vui lòng kiểm tra thiết bị.', 'error');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const u1 = new SpeechSynthesisUtterance(a);
+    u1.voice = this.thaiVoice; u1.lang = 'th-TH'; u1.rate = this.speed;
+    u1.onend = () => {
+      setTimeout(() => {
+        const u2 = new SpeechSynthesisUtterance(b);
+        u2.voice = this.thaiVoice; u2.lang = 'th-TH'; u2.rate = this.speed;
+        window.speechSynthesis.speak(u2);
+      }, 650);
+    };
+    window.speechSynthesis.speak(u1);
+    this.state.listenCount += 2;
+    this.saveState();
+  },
+
+  stopAudio() {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  },
+
+  setSpeed(spd) {
+    this.speed = spd;
+    [0.75, 1, 1.25].forEach(s => {
+      const btn = document.getElementById(`spd-${s}`);
+      if (btn) {
+        if (s === spd) {
+          btn.className = 'px-2 py-1 rounded-md bg-white text-blue-600 shadow-sm transition';
+        } else {
+          btn.className = 'px-2 py-1 rounded-md transition text-slate-600 hover:text-slate-900';
+        }
+      }
+    });
+    this.showToast(`Tốc độ đọc: ${spd}x`);
+  },
+
+  toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(() => {
+        this.showToast('Trình duyệt không cho phép toàn màn hình.');
+      });
+    } else {
+      document.exitFullscreen();
+    }
+  },
+
+  showToast(msg, type = 'info') {
+    const toast = document.getElementById('toast');
+    const inner = document.getElementById('toast-inner');
+    const msgEl = document.getElementById('toast-msg');
+    msgEl.textContent = msg;
+    inner.className = type === 'error'
+      ? 'px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 bg-orange-600 text-white'
+      : type === 'success'
+      ? 'px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 bg-emerald-600 text-white'
+      : 'px-5 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 bg-slate-800 text-white';
+    toast.classList.remove('hidden');
+    clearTimeout(this._toastTimer);
+    this._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3200);
+  },
+
+  navigate(view, subStep = null) {
+    this.stopAudio();
+    this.currentView = view;
+    if (subStep) this.lessonStep = subStep;
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      if (btn.dataset.nav === view) {
+        btn.className = 'nav-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-2 border-blue-500 text-blue-600 transition';
+      } else {
+        btn.className = 'nav-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-600 hover:text-blue-600 transition';
+      }
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.render();
+  },
+
+  markComplete(stepKey) {
+    this.state.completedSteps[stepKey] = true;
+    this.saveState();
+    this.showToast('Đã đánh dấu hoàn thành bước này!', 'success');
+    this.render();
+  },
+
+  getOverallProgress() {
+    const vals = Object.values(this.state.completedSteps);
+    const done = vals.filter(Boolean).length;
+    return Math.round((done / vals.length) * 100);
+  },
+
+  // --- RENDER ROUTER ---
+  render() {
+    const container = document.getElementById('app-content');
+    switch (this.currentView) {
+      case 'overview': container.innerHTML = this.renderOverview(); break;
+      case 'lessons': container.innerHTML = this.renderLessons(); break;
+      case 'listening': container.innerHTML = this.renderListening(); break;
+      case 'speaking': container.innerHTML = this.renderSpeaking(); break;
+      case 'quiz': container.innerHTML = this.renderQuiz(); break;
+      case 'progress': container.innerHTML = this.renderProgress(); break;
+    }
+  },
+
+  // --- VIEW 1: OVERVIEW ---
+  renderOverview() {
+    const pct = this.getOverallProgress();
+    const steps = [
+      { key: 'intro', title: '1. Làm quen tiếng Thái', desc: 'Đặc điểm cơ bản & chữ viết', time: '5 phút', nav: 'lessons', sub: 'intro' },
+      { key: 'tones', title: '2. Học 5 thanh điệu', desc: 'Biểu đồ cao độ & cách phát âm', time: '7 phút', nav: 'lessons', sub: 'tones' },
+      { key: 'examples', title: '3. Học từ ví dụ', desc: 'มา, ม้า, หมา và ý nghĩa', time: '5 phút', nav: 'lessons', sub: 'examples' },
+      { key: 'listening', title: '4. Luyện nghe', desc: 'Nhận diện & phân biệt thanh điệu', time: '8 phút', nav: 'listening' },
+      { key: 'speaking', title: '5. Luyện phát âm', desc: 'Ghi âm & tự so sánh với mẫu', time: '5 phút', nav: 'speaking' },
+      { key: 'quiz', title: '6. Kiểm tra cuối bài', desc: '15 câu trắc nghiệm tổng hợp', time: '5 phút', nav: 'quiz' }
+    ];
+
+    return `
+      <div class="fade-in space-y-8">
+        <!-- Hero Card -->
+        <div class="bg-gradient-to-br from-blue-500 to-blue-600 rounded-3xl p-6 sm:p-10 text-white shadow-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-3 max-w-xl">
+              <span class="inline-block bg-white/20 text-white text-xs font-semibold px-3 py-1 rounded-full">Beginner – A0 • 30 phút</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Ngày 1: Làm quen tiếng Thái & 5 Thanh điệu</h2>
+              <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                Tập trung vào nghe, phân biệt chính xác 5 thanh điệu và bắt chước cách phát âm tiếng Thái. Không học vẹt chữ viết quá sớm.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="app.navigate('lessons', 'intro')" class="px-5 py-2.5 bg-white text-blue-600 font-bold rounded-xl shadow hover:bg-blue-50 transition text-sm">
+                  Bắt đầu học ngay
+                </button>
+                <button onclick="app.navigate('quiz')" class="px-5 py-2.5 bg-blue-400/30 border border-white/30 text-white font-semibold rounded-xl hover:bg-blue-400/40 transition text-sm">
+                  Làm bài kiểm tra
+                </button>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-5 min-w-[200px] text-center border border-white/20">
+              <p class="text-xs uppercase tracking-wider text-blue-100 font-semibold">Tiến độ hoàn thành</p>
+              <p class="text-4xl font-extrabold mt-1">${pct}%</p>
+              <div class="w-full bg-white/20 rounded-full h-2.5 mt-3 overflow-hidden">
+                <div class="bg-orange-400 h-2.5 rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+              <p class="text-xs text-blue-100 mt-2">Đã nghe: <strong>${this.state.listenCount}</strong> lần</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Roadmap Cards -->
+        <div>
+          <h3 class="text-lg font-bold text-slate-800 mb-4">Lộ trình học Ngày 1</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${steps.map(s => {
+              const done = this.state.completedSteps[s.key];
+              return `
+                <div onclick="app.navigate('${s.nav}', ${s.sub ? `'${s.sub}'` : 'null'})" class="cursor-pointer bg-white rounded-2xl p-5 border ${done ? 'border-emerald-200 bg-emerald-50/30' : 'border-slate-200'} hover:border-blue-400 hover:shadow-md transition flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">
+                        ${done ? '✓ Hoàn thành' : s.time}
+                      </span>
+                    </div>
+                    <h4 class="font-bold text-slate-800">${s.title}</h4>
+                    <p class="text-xs text-slate-500 mt-1">${s.desc}</p>
+                  </div>
+                  <span class="text-xs font-semibold text-blue-600 flex items-center gap-1">
+                    ${done ? 'Xem lại' : 'Học bước này'} →
+                  </span>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  // --- VIEW 2: LESSONS (Modules 1, 2, 3) ---
+  renderLessons() {
+    return `
+      <div class="fade-in space-y-6">
+        <!-- Sub-step Navigation -->
+        <div class="flex flex-wrap gap-2 bg-white p-2 rounded-2xl border border-slate-200">
+          <button onclick="app.lessonStep='intro'; app.render()" class="flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition ${this.lessonStep === 'intro' ? 'bg-blue-500 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+            1. Làm quen
+          </button>
+          <button onclick="app.lessonStep='tones'; app.render()" class="flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition ${this.lessonStep === 'tones' ? 'bg-blue-500 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+            2. 5 Thanh điệu
+          </button>
+          <button onclick="app.lessonStep='examples'; app.render()" class="flex-1 min-w-[120px] py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition ${this.lessonStep === 'examples' ? 'bg-blue-500 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+            3. Từ ví dụ
+          </button>
+        </div>
+
+        ${this.lessonStep === 'intro' ? this.renderModuleIntro() : ''}
+        ${this.lessonStep === 'tones' ? this.renderModuleTones() : ''}
+        ${this.lessonStep === 'examples' ? this.renderModuleExamples() : ''}
+      </div>
+    `;
+  },
+
+  renderModuleIntro() {
+    return `
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Module 1</span>
+          <h2 class="text-2xl font-bold text-slate-800 mt-1">Làm quen với tiếng Thái</h2>
+          <p class="text-slate-600 text-sm mt-2">Trong những ngày đầu, bạn chưa cần học thuộc bảng chữ cái. Hãy ưu tiên hiểu đặc điểm và làm quen với âm thanh.</p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-blue-50 text-blue-900 border-b border-blue-100">
+                <th class="p-3 font-bold rounded-tl-xl">Đặc điểm</th>
+                <th class="p-3 font-bold rounded-tr-xl">Giải thích ngắn gọn</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="p-3 font-semibold text-slate-800">Hệ chữ viết</td><td class="p-3 text-slate-600">Sử dụng bảng chữ cái riêng của Thái Lan.</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-800">Thanh điệu</td><td class="p-3 text-slate-600">Có <strong>5 thanh điệu</strong>. Thay đổi thanh điệu có thể đổi hoàn toàn nghĩa của từ.</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-800">Trật tự câu</td><td class="p-3 text-slate-600">Thường theo cấu trúc Chủ ngữ + Động từ + Tân ngữ (<strong>SVO</strong>) giống tiếng Việt.</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-800">Chia động từ</td><td class="p-3 text-slate-600">Động từ thường không biến đổi theo thì như tiếng Anh.</td></tr>
+              <tr><td class="p-3 font-semibold text-slate-800">Khoảng trắng</td><td class="p-3 text-slate-600">Thường <strong>không có khoảng trắng</strong> giữa các từ trong cùng một câu.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Thai Script Preview Card -->
+        <div class="bg-orange-50 border border-orange-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center gap-5">
+          <div class="thai-text text-5xl sm:text-6xl font-bold text-orange-600 bg-white px-6 py-4 rounded-2xl shadow-sm border border-orange-100">
+            ก ข ค
+          </div>
+          <div class="text-sm text-orange-950 space-y-1">
+            <h4 class="font-bold">Ghi nhớ quan trọng về chữ Thái</h4>
+            <p>Các ký tự bạn thấy bên trái là 3 phụ âm đầu tiên trong bảng chữ cái Thái. Đừng lo lắng về việc ghi nhớ hết chúng ngay hôm nay — hãy dành 30 phút đầu để tai bạn quen với 5 thanh điệu!</p>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="app.markComplete('intro')" class="px-4 py-2.5 rounded-xl text-sm font-semibold ${this.state.completedSteps.intro ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'} transition">
+            ${this.state.completedSteps.intro ? '✓ Đã hoàn thành' : 'Đánh dấu hoàn thành'}
+          </button>
+          <button onclick="app.lessonStep='tones'; app.render()" class="px-5 py-2.5 bg-blue-500 text-white rounded-xl text-sm font-bold hover:bg-blue-600 transition">
+            Tiếp: Học 5 thanh điệu →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderModuleTones() {
+    return `
+      <div class="space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Module 2</span>
+          <h2 class="text-2xl font-bold text-slate-800 mt-1">5 Thanh điệu tiếng Thái</h2>
+          <p class="text-slate-600 text-sm mt-2">Đường biểu diễn bên dưới mô tả độ cao tương đối của giọng nói. Nhấn <strong>Nghe</strong> hoặc <strong>Nghe chậm</strong> để cảm nhận.</p>
+
+          <!-- Combined Tone Pitch Chart -->
+          <div class="mt-6 bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <p class="text-xs font-semibold text-slate-500 mb-2 text-center">Biểu đồ tổng hợp đường đi của 5 thanh điệu</p>
+            <svg viewBox="0 0 300 110" class="w-full max-w-lg mx-auto h-auto">
+              <!-- Grid lines -->
+              <line x1="30" y1="20" x2="280" y2="20" stroke="#e2e8f0" stroke-dasharray="4" />
+              <line x1="30" y1="55" x2="280" y2="55" stroke="#e2e8f0" stroke-dasharray="4" />
+              <line x1="30" y1="90" x2="280" y2="90" stroke="#e2e8f0" stroke-dasharray="4" />
+              <text x="5" y="24" font-size="9" fill="#64748b">Cao</text>
+              <text x="2" y="59" font-size="9" fill="#64748b">Giữa</text>
+              <text x="2" y="94" font-size="9" fill="#64748b">Thấp</text>
+              <!-- Paths -->
+              <path d="M 40 55 L 270 55" fill="none" stroke="#3b82f6" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 40 68 Q 150 82 270 90" fill="none" stroke="#6366f1" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 40 28 Q 130 22 270 92" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 40 42 Q 160 32 270 18" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+              <path d="M 40 62 Q 110 92 270 22" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="flex flex-wrap justify-center gap-3 mt-3 text-[11px] font-medium">
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-blue-500 rounded"></span>Ngang</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-indigo-500 rounded"></span>Thấp</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-orange-500 rounded"></span>Rơi</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-amber-500 rounded"></span>Cao</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-1 bg-emerald-500 rounded"></span>Lên</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Individual Tone Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          ${TONES_DATA.map((t, i) => `
+            <div class="tone-card bg-white rounded-2xl p-5 border border-slate-200 flex flex-col justify-between gap-4">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-${t.color}-600 uppercase">${i + 1}. ${t.nameEn}</span>
+                  <h3 class="text-lg font-bold text-slate-800">${t.nameVi} <span class="text-2xl ml-1">${t.symbol}</span></h3>
+                  <p class="thai-text text-sm text-slate-400">${t.thaiName}</p>
+                </div>
+                <div class="w-28 h-16 bg-slate-50 rounded-xl border border-slate-100 p-2 flex items-center justify-center">
+                  <svg viewBox="0 0 150 100" class="w-full h-full">
+                    <line x1="5" y1="50" x2="145" y2="50" stroke="#e2e8f0" stroke-dasharray="3"/>
+                    <path d="${t.svgPath}" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" class="text-${t.color}-500"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="space-y-2 text-sm">
+                <p class="text-slate-700">${t.desc}</p>
+                <p class="text-xs bg-slate-50 p-2.5 rounded-lg text-slate-600"><strong>Cách bắt chước:</strong> ${t.howTo}</p>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-100 gap-2">
+                <div>
+                  <span class="thai-text text-3xl font-bold text-slate-800">${t.audioText || t.exampleThai}</span>
+                  <p class="text-[11px] text-slate-500">${t.realWordNote || t.exampleMeaning}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="app.speak('${t.audioText || t.exampleThai}', 0.7)" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition">
+                    Chậm
+                  </button>
+                  <button onclick="app.speak('${t.audioText || t.exampleThai}')" class="px-3.5 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-xl text-xs font-bold shadow-sm transition flex items-center gap-1">
+                    🔊 Nghe
+                  </button>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200">
+          <button onclick="app.markComplete('tones')" class="px-4 py-2.5 rounded-xl text-sm font-semibold ${this.state.completedSteps.tones ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'} transition">
+            ${this.state.completedSteps.tones ? '✓ Đã hoàn thành' : 'Đánh dấu hoàn thành'}
+          </button>
+          <button onclick="app.lessonStep='examples'; app.render()" class="px-5 py-2.5 bg-blue-500 text-white rounded-xl text-sm font-bold hover:bg-blue-600 transition">
+            Tiếp: Từ ví dụ →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  renderModuleExamples() {
+    return `
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Module 3</span>
+          <h2 class="text-2xl font-bold text-slate-800 mt-1">So sánh 3 từ ví dụ thông dụng</h2>
+          <p class="text-slate-600 text-sm mt-2">Cùng mang âm gần giống “maa”, nhưng chỉ cần đổi thanh điệu là nghĩa thay đổi hoàn toàn.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          ${EXAMPLE_WORDS.map(w => `
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 text-center flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">${w.toneName}</span>
+                <p class="thai-text text-6xl font-bold text-slate-800 my-4">${w.thai}</p>
+                <p class="text-lg font-bold text-slate-700">${w.meaning}</p>
+                <p class="text-xs text-slate-500 mt-2">${w.tip}</p>
+              </div>
+              <button onclick="app.speak('${w.thai}')" class="w-full py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-xl text-sm font-bold shadow-sm transition">
+                🔊 Nghe phát âm
+              </button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+          <button onclick="app.markComplete('examples')" class="px-4 py-2.5 rounded-xl text-sm font-semibold ${this.state.completedSteps.examples ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'} transition">
+            ${this.state.completedSteps.examples ? '✓ Đã hoàn thành' : 'Đánh dấu hoàn thành'}
+          </button>
+          <button onclick="app.navigate('listening')" class="px-5 py-2.5 bg-orange-500 text-white rounded-xl text-sm font-bold hover:bg-orange-600 transition">
+            Sang phần Luyện nghe →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  // --- VIEW 3: LISTENING (Module 4) ---
+  renderListening() {
+    return `
+      <div class="fade-in space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <span class="text-xs font-bold uppercase tracking-wider text-orange-600">Module 4</span>
+          <h2 class="text-2xl font-bold text-slate-800 mt-1">Luyện nghe & Phân biệt thanh điệu</h2>
+          <p class="text-slate-600 text-sm mt-2">Nhấn nút phát âm thanh và chọn đáp án đúng. Không hiển thị chữ Thái trước khi bạn trả lời.</p>
+        </div>
+
+        <!-- Exercise 1: Listen & Pick Tone -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+          <h3 class="font-bold text-slate-800">Bài 1: Nghe và chọn thanh điệu</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${LISTENING_EXERCISES.toneQuiz.map((item, idx) => `
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" id="l-tone-${idx}">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-500">Câu ${idx + 1}</span>
+                  <button onclick="app.speak('${item.audio}')" class="px-3.5 py-1.5 bg-blue-500 hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition">🔊 Phát âm</button>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  ${[
+                    {id:'mid', label:'Ngang'},
+                    {id:'low', label:'Thấp'},
+                    {id:'falling', label:'Rơi'},
+                    {id:'high', label:'Cao'},
+                    {id:'rising', label:'Lên'}
+                  ].map(opt => `
+                    <button onclick="app.checkListeningTone(${idx}, '${opt.id}', '${item.answer}', '${item.explain}')" class="px-3 py-1.5 bg-white border border-slate-200 hover:border-blue-400 rounded-lg text-xs font-semibold transition">${opt.label}</button>
+                  `).join('')}
+                </div>
+                <p id="l-tone-fb-${idx}" class="text-xs hidden"></p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Exercise 2: Listen & Pick Word -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+          <h3 class="font-bold text-slate-800">Bài 2: Nghe và chọn chữ Thái đúng</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${LISTENING_EXERCISES.wordQuiz.map((item, idx) => `
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-center">
+                <button onclick="app.speak('${item.audio}')" class="w-full py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-xl text-xs font-bold transition">🔊 Nghe từ #${idx + 1}</button>
+                <div class="flex justify-center gap-2">
+                  ${item.options.map(opt => `
+                    <button onclick="app.checkListeningWord(${idx}, '${opt}', '${item.answer}', '${item.explain}')" class="thai-text text-xl font-bold px-3 py-1.5 bg-white border border-slate-200 hover:border-blue-400 rounded-lg transition">${opt}</button>
+                  `).join('')}
+                </div>
+                <p id="l-word-fb-${idx}" class="text-xs hidden"></p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Exercise 3: Pair Same/Different -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 space-y-4">
+          <h3 class="font-bold text-slate-800">Bài 3: Phân biệt hai âm thanh liên tiếp</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            ${LISTENING_EXERCISES.pairQuiz.map((item, idx) => `
+              <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3 text-center">
+                <button onclick="app.speakPair('${item.a}', '${item.b}')" class="w-full py-2 bg-slate-800 hover:bg-slate-900 text-white rounded-xl text-xs font-bold transition">🔊 Phát cặp #${idx + 1}</button>
+                <div class="flex justify-center gap-2">
+                  <button onclick="app.checkPair(${idx}, true, ${item.same}, '${item.explain}')" class="flex-1 py-1.5 bg-white border border-slate-200 hover:border-blue-400 rounded-lg text-xs font-semibold">Giống nhau</button>
+                  <button onclick="app.checkPair(${idx}, false, ${item.same}, '${item.explain}')" class="flex-1 py-1.5 bg-white border border-slate-200 hover:border-blue-400 rounded-lg text-xs font-semibold">Khác nhau</button>
+                </div>
+                <p id="l-pair-fb-${idx}" class="text-xs hidden"></p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between bg-white p-4 rounded-2xl border border-slate-200">
+          <button onclick="app.markComplete('listening')" class="px-4 py-2.5 rounded-xl text-sm font-semibold ${this.state.completedSteps.listening ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'} transition">
+            ${this.state.completedSteps.listening ? '✓ Đã hoàn thành' : 'Đánh dấu hoàn thành'}
+          </button>
+          <button onclick="app.navigate('speaking')" class="px-5 py-2.5 bg-blue-500 text-white rounded-xl text-sm font-bold hover:bg-blue-600 transition">
+            Sang phần Luyện nói →
+          </button>
+        </div>
+      </div>
+    `;
+  },
+
+  checkListeningTone(idx, chosen, answer, explain) {
+    const fb = document.getElementById(`l-tone-fb-${idx}`);
+    fb.classList.remove('hidden');
+    if (chosen === answer) {
+      fb.className = 'text-xs text-emerald-700 font-medium bg-emerald-50 p-2 rounded-lg';
+      fb.textContent = '✓ Chính xác! ' + explain;
+      this.state.correctListening++;
+      this.saveState();
+    } else {
+      fb.className = 'text-xs text-orange-700 font-medium bg-orange-50 p-2 rounded-lg';
+      fb.textContent = '✗ Chưa đúng. ' + explain;
+    }
+  },
+
+  checkListeningWord(idx, chosen, answer, explain) {
+    const fb = document.getElementById(`l-word-fb-${idx}`);
+    fb.classList.remove('hidden');
+    if (chosen === answer) {
+      fb.className = 'text-xs text-emerald-700 font-medium bg-emerald-50 p-2 rounded-lg';
+      fb.textContent = '✓ Chính xác! ' + explain;
+      this.state.correctListening++;
+      this.saveState();
+    } else {
+      fb.className = 'text-xs text-orange-700 font-medium bg-orange-50 p-2 rounded-lg';
+      fb.textContent = '✗ Chưa đúng. ' + explain;
+    }
+  },
+
+  checkPair(idx, chosen, answer, explain) {
+    const fb = document.getElementById(`l-pair-fb-${idx}`);
+    fb.classList.remove('hidden');
+    if (chosen === answer) {
+      fb.className = 'text-xs text-emerald-700 font-medium bg-emerald-50 p-2 rounded-lg';
+      fb.textContent = '✓ Chính xác! ' + explain;
+      this.state.correctListening++;
+      this.saveState();
+    } else {
+      fb.className = 'text-xs text-orange-700 font-medium bg-orange-50 p-2 rounded-lg';
+      fb.textContent = '✗ Chưa đúng. ' + explain;
+    }
+  },
+
+  // --- VIEW 4: SPEAKING (Module 5) ---
+  renderSpeaking() {
+    const w = EXAMPLE_WORDS[this.speakingWordIndex];
+    return `
+      <div class="fade-in space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Module 5</span>
+            <h2 class="text-2xl font-bold text-slate-800 mt-1">Luyện phát âm & Tự đánh giá</h2>
+            <p class="text-slate-600 text-sm mt-2">
+              Nghe mẫu → Ghi âm giọng của bạn → Phát lại và tự so sánh cao độ thanh điệu. <em>Ứng dụng không tự chấm đúng/sai để tránh sai lệch.</em>
+            </p>
+          </div>
+
+          <!-- Word selector -->
+          <div class="flex gap-2 justify-center">
+            ${EXAMPLE_WORDS.map((item, i) => `
+              <button onclick="app.speakingWordIndex=${i}; app.recordedAudioUrl=null; app.render()" class="thai-text text-xl font-bold px-5 py-2 rounded-xl border transition ${i === this.speakingWordIndex ? 'bg-blue-500 text-white border-blue-500 shadow' : 'bg-white text-slate-700 border-slate-200 hover:border-blue-400'}">
+                ${item.thai}
+              </button>
+            `).join('')}
+          </div>
+
+          <!-- Practice Area -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 sm:p-10 text-center space-y-4">
+            <span class="text-xs font-semibold text-blue-600 bg-blue-50 px-3 py-1 rounded-full">${w.toneName}</span>
+            <p class="thai-text text-7xl font-bold text-slate-800">${w.thai}</p>
+            <p class="text-lg font-bold text-slate-600">${w.meaning}</p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
+              <button onclick="app.speak('${w.thai}')" class="px-5 py-3 bg-blue-500 hover:bg-blue-600 text-white rounded-xl font-bold text-sm shadow transition">
+                🔊 1. Nghe mẫu
+              </button>
+              <button onclick="app.toggleRecording()" class="px-5 py-3 ${this.isRecording ? 'bg-red-500 hover:bg-red-600 animate-pulse' : 'bg-orange-500 hover:bg-orange-600'} text-white rounded-xl font-bold text-sm shadow transition">
+                ${this.isRecording ? '⏹ Dừng ghi âm' : '🎙 2. Bắt đầu ghi âm'}
+              </button>
+            </div>
+
+            ${this.recordedAudioUrl ? `
+              <div class="pt-4 mt-4 border-t border-slate-200 flex flex-col items-center gap-2">
+                <p class="text-xs font-semibold text-slate-500">Bản ghi âm của bạn:</p>
+                <audio controls src="${this.recordedAudioUrl}" class="w-full max-w-sm h-10"></audio>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button onclick="app.markComplete('speaking')" class="px-4 py-2.5 rounded-xl text-sm font-semibold ${this.state.completedSteps.speaking ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700'} transition">
+              ${this.state.completedSteps.speaking ? '✓ Đã hoàn thành' : 'Đánh dấu hoàn thành'}
+            </button>
+            <button onclick="app.navigate('quiz')" class="px-5 py-2.5 bg-blue-500 text-white rounded-xl text-sm font-bold hover:bg-blue-600 transition">
+              Làm bài kiểm tra 15 câu →
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  async toggleRecording() {
+    if (this.isRecording) {
+      this.mediaRecorder.stop();
+      this.isRecording = false;
+      this.render();
+      return;
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      this.showToast('Trình duyệt không hỗ trợ ghi âm microphone.', 'error');
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      this.recordedChunks = [];
+      this.mediaRecorder = new MediaRecorder(stream);
+      this.mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) this.recordedChunks.push(e.data);
+      };
+      this.mediaRecorder.onstop = () => {
+        const blob = new Blob(this.recordedChunks, { type: 'audio/webm' });
+        this.recordedAudioUrl = URL.createObjectURL(blob);
+        stream.getTracks().forEach(t => t.stop());
+        this.render();
+      };
+      this.mediaRecorder.start();
+      this.isRecording = true;
+      this.render();
+    } catch (err) {
+      this.showToast('Không thể truy cập microphone. Hãy cấp quyền ghi âm.', 'error');
+    }
+  },
+
+  // --- VIEW 5: FINAL QUIZ (15 Questions) ---
+  renderQuiz() {
+    if (this.quizSubmitted) {
+      let correct = 0;
+      FINAL_QUIZ_QUESTIONS.forEach((q, i) => {
+        if (this.quizAnswers[i] === q.answer) correct++;
+      });
+      const score = Math.round((correct / FINAL_QUIZ_QUESTIONS.length) * 100);
+
+      return `
+        <div class="fade-in space-y-6">
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-4">
+            <p class="text-xs font-bold uppercase tracking-wider text-blue-600">Kết quả kiểm tra Ngày 1</p>
+            <p class="text-5xl font-extrabold ${score >= 80 ? 'text-emerald-600' : 'text-orange-500'}">${score}/100</p>
+            <p class="text-slate-600">Bạn trả lời đúng <strong>${correct}/${FINAL_QUIZ_QUESTIONS.length}</strong> câu.</p>
+            <div class="flex justify-center gap-3 pt-2">
+              <button onclick="app.resetQuiz()" class="px-5 py-2.5 bg-blue-500 text-white rounded-xl font-bold text-sm hover:bg-blue-600 transition">Làm lại bài kiểm tra</button>
+              <button onclick="app.navigate('progress')" class="px-5 py-2.5 bg-slate-100 text-slate-700 rounded-xl font-semibold text-sm hover:bg-slate-200 transition">Xem tiến độ</button>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            ${FINAL_QUIZ_QUESTIONS.map((q, i) => {
+              const isOk = this.quizAnswers[i] === q.answer;
+              return `
+                <div class="bg-white rounded-2xl p-4 border ${isOk ? 'border-emerald-200' : 'border-orange-200'} space-y-1 text-sm">
+                  <p class="font-bold text-slate-800">Câu ${i + 1}: ${q.q}</p>
+                  <p class="text-xs ${isOk ? 'text-emerald-700' : 'text-orange-700'}">
+                    ${isOk ? '✓ Đúng' : `✗ Sai (Bạn chọn: ${q.options[this.quizAnswers[i]] || 'Bỏ trống'})`} — Đáp án: <strong>${q.options[q.answer]}</strong>
+                  </p>
+                  <p class="text-xs text-slate-500">${q.explain}</p>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    const q = FINAL_QUIZ_QUESTIONS[this.quizIndex];
+    const selected = this.quizAnswers[this.quizIndex];
+    const answeredCount = this.quizAnswers.filter(a => a !== undefined).length;
+
+    return `
+      <div class="fade-in max-w-2xl mx-auto space-y-6">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span>Câu ${this.quizIndex + 1} / ${FINAL_QUIZ_QUESTIONS.length}</span>
+          <span>Đã trả lời: ${answeredCount}/${FINAL_QUIZ_QUESTIONS.length}</span>
+        </div>
+        <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+          <div class="bg-blue-500 h-2 rounded-full transition-all" style="width: ${((this.quizIndex + 1) / FINAL_QUIZ_QUESTIONS.length) * 100}%"></div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-6">
+          <div class="space-y-3">
+            <span class="text-xs font-bold uppercase text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full">
+              ${q.type === 'tone' ? 'Nhận diện thanh điệu' : q.type === 'word' ? 'Nghe chọn từ' : 'Kiến thức'}
+            </span>
+            <h3 class="text-xl font-bold text-slate-800">${q.q}</h3>
+            ${q.audio ? `
+              <button onclick="app.speak('${q.audio}')" class="px-5 py-2.5 bg-orange-500 hover:bg-orange-600 text-white rounded-xl font-bold text-sm shadow transition">
+                🔊 Nghe âm thanh
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            ${q.options.map((opt, idx) => `
+              <button onclick="app.selectQuizAnswer(${idx})" class="text-left p-4 rounded-xl border-2 font-semibold transition ${selected === idx ? 'border-blue-500 bg-blue-50 text-blue-800' : 'border-slate-200 hover:border-blue-300 text-slate-700'} ${q.type === 'word' && idx < 4 && q.options[0].length < 4 ? 'thai-text text-2xl' : 'text-sm'}">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+            <button onclick="if(app.quizIndex>0){app.quizIndex--; app.render();}" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 ${this.quizIndex === 0 ? 'invisible' : ''}">← Trước</button>
+            ${this.quizIndex < FINAL_QUIZ_QUESTIONS.length - 1 ? `
+              <button onclick="app.quizIndex++; app.render();" class="px-5 py-2.5 bg-blue-500 text-white rounded-xl text-sm font-bold hover:bg-blue-600 transition">Câu tiếp →</button>
+            ` : `
+              <button onclick="app.submitQuiz()" class="px-6 py-2.5 bg-emerald-500 text-white rounded-xl text-sm font-bold hover:bg-emerald-600 shadow transition">Nộp bài & Chấm điểm</button>
+            `}
+          </div>
+        </div>
+      </div>
+    `;
+  },
+
+  selectQuizAnswer(optIdx) {
+    this.quizAnswers[this.quizIndex] = optIdx;
+    this.render();
+  },
+
+  submitQuiz() {
+    let correct = 0;
+    FINAL_QUIZ_QUESTIONS.forEach((q, i) => {
+      if (this.quizAnswers[i] === q.answer) correct++;
+    });
+    const score = Math.round((correct / FINAL_QUIZ_QUESTIONS.length) * 100);
+    if (this.state.bestQuizScore === null || score > this.state.bestQuizScore) {
+      this.state.bestQuizScore = score;
+    }
+    this.state.lastQuizDate = new Date().toLocaleString('vi-VN');
+    this.state.completedSteps.quiz = true;
+    this.saveState();
+    this.quizSubmitted = true;
+    this.render();
+  },
+
+  resetQuiz() {
+    this.quizIndex = 0;
+    this.quizAnswers = [];
+    this.quizSubmitted = false;
+    this.render();
+  },
+
+  // --- VIEW 6: PROGRESS ---
+  renderProgress() {
+    const pct = this.getOverallProgress();
+    const labels = {
+      intro: '1. Làm quen tiếng Thái',
+      tones: '2. Học 5 thanh điệu',
+      examples: '3. Học từ ví dụ',
+      listening: '4. Luyện nghe',
+      speaking: '5. Luyện phát âm',
+      quiz: '6. Kiểm tra cuối bài'
+    };
+
+    return `
+      <div class="fade-in space-y-6">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200">
+          <h2 class="text-2xl font-bold text-slate-800">Tiến độ học tập – Ngày 1</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
+            <div class="bg-blue-50 p-4 rounded-2xl border border-blue-100">
+              <p class="text-xs text-blue-700 font-semibold">Hoàn thành</p>
+              <p class="text-2xl font-extrabold text-blue-900 mt-1">${pct}%</p>
+            </div>
+            <div class="bg-orange-50 p-4 rounded-2xl border border-orange-100">
+              <p class="text-xs text-orange-700 font-semibold">Lượt nghe</p>
+              <p class="text-2xl font-extrabold text-orange-900 mt-1">${this.state.listenCount}</p>
+            </div>
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100">
+              <p class="text-xs text-emerald-700 font-semibold">Nghe đúng</p>
+              <p class="text-2xl font-extrabold text-emerald-900 mt-1">${this.state.correctListening}</p>
+            </div>
+            <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+              <p class="text-xs text-slate-600 font-semibold">Điểm cao nhất</p>
+              <p class="text-2xl font-extrabold text-slate-900 mt-1">${this.state.bestQuizScore !== null ? this.state.bestQuizScore + '/100' : '—'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 space-y-4">
+          <h3 class="font-bold text-slate-800">Checklist hoàn thành Ngày 1</h3>
+          <div class="space-y-2">
+            ${Object.entries(labels).map(([key, label]) => {
+              const done = this.state.completedSteps[key];
+              return `
+                <div class="flex items-center justify-between p-3.5 rounded-xl border ${done ? 'bg-emerald-50/50 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+                  <span class="text-sm font-semibold ${done ? 'text-emerald-800' : 'text-slate-700'}">${done ? '✅' : '⬜'} ${label}</span>
+                  <button onclick="app.state.completedSteps['${key}'] = !app.state.completedSteps['${key}']; app.saveState(); app.render();" class="text-xs font-semibold text-blue-600 hover:underline">
+                    ${done ? 'Bỏ đánh dấu' : 'Đánh dấu xong'}
+                  </button>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+};
+
+window.addEventListener('DOMContentLoaded', () => app.init());
+</script>
+</body>
+</html>
